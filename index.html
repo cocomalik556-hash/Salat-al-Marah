@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Salat Al Marah – Woman’s Prayer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7ecf0"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Salat Al Marah">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fbf5ea;--pink:#f3d6df;--rose:#c9808f;--lav:#dcd3ee;--plum:#5b4570;--gold:#b8923a;--ink:#3d3248;--card:#fffaf3}
+*{box-sizing:border-box;margin:0}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:var(--cream);min-height:100vh;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 4l6 14 14-6-6 14 14 6-14 6 6 14-14-6-6 14-6-14-14 6 6-14-14-6 14-6-6-14 14 6z' fill='none' stroke='%23b8923a' stroke-opacity='.15'/%3E%3C/svg%3E");
+padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#app{max-width:520px;margin:auto;padding:14px 16px 90px}
+.hero{text-align:center;padding:18px 10px 8px;background:linear-gradient(160deg,var(--pink),var(--lav));border-radius:0 0 34px 34px;margin:0 -16px 16px;position:relative;overflow:hidden}
+.hero h1{font-family:Amiri,serif;font-size:2.6rem;color:var(--plum);line-height:1.3}
+.hero p{font-size:.95rem;color:var(--plum)}
+.mosque{display:block;margin:6px auto -2px;width:230px;max-width:70%}
+.card{background:var(--card);border:1px solid #e9d9b8;border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 6px 18px rgba(91,69,112,.08)}
+h2{font-family:Amiri,serif;color:var(--plum);font-size:1.5rem;margin-bottom:8px}
+label{display:block;font-weight:700;margin:10px 0 4px;font-size:.9rem}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid var(--lav);border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:12px 16px;font-weight:700;background:var(--rose);color:#fff;min-height:44px}
+button.alt{background:var(--lav);color:var(--plum)}
+button.gold{background:var(--gold)}
+button.small{padding:8px 12px;min-height:38px;font-size:.85rem}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.full{width:100%;margin-top:12px}
+.note{font-size:.85rem;color:#7a6b86;margin-top:8px}
+.next{text-align:center;background:linear-gradient(135deg,var(--plum),#7d5e96);color:#fff;border:0}
+.next .big{font-family:Amiri,serif;font-size:1.9rem}
+.prayer{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.prayer .nm{font-weight:700}.prayer .ar{font-family:Amiri,serif;color:var(--gold);font-size:1.2rem}
+.prayer .tm{font-size:1.4rem;font-weight:700;color:var(--plum)}
+.prayer.done{background:#f5efe0;border-color:var(--gold)}
+.prayer .btns{display:flex;gap:6px;flex-wrap:wrap;width:100%}
+.btns button{flex:1}
+.fixed{background:#f5efe0;border:1px solid #e9d9b8;border-radius:14px;padding:10px;margin:8px 0}
+.tabs{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;background:#fffaf3ee;border-top:1px solid #e9d9b8;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:5}
+.tabs button{background:none;color:var(--plum);flex:1;max-width:120px;padding:8px 4px;font-size:.85rem}
+.tabs button.on{background:var(--pink)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}
+.stats b{display:block;font-size:1.8rem;color:var(--plum)}
+.badges{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.badge{text-align:center;padding:14px 6px;border-radius:16px;background:#eee;filter:grayscale(1);opacity:.55}
+.badge.on{filter:none;opacity:1;animation:glow 2s ease-in-out infinite alternate}
+.badge .gem{font-size:2rem}
+@keyframes glow{from{box-shadow:0 0 4px var(--c)}to{box-shadow:0 0 22px 5px var(--c)}}
+.modal{position:fixed;inset:0;background:rgba(61,50,72,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.modal.show{display:flex}
+.modal .card{max-width:440px;width:100%;max-height:90vh;overflow:auto}
+.dua-ar{font-family:Amiri,serif;font-size:1.8rem;text-align:center;direction:rtl;color:var(--plum);margin:8px 0}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.toggle{display:flex;gap:8px;margin:8px 0}.toggle button{flex:1}
+.entry{border-left:4px solid var(--lav);padding:6px 10px;margin:8px 0}
+.banner{background:var(--gold);color:#fff;text-align:center;padding:8px;border-radius:12px;margin-bottom:10px;font-weight:700}
+footer{text-align:center;margin-top:20px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.badge.on{animation:none}}
+</style>
+</head>
+<body>
+<div id="app">
+ <div class="hero">
+  <h1>صلاة المرأة</h1>
+  <p>Salat Al Marah – Woman’s Prayer</p>
+  <svg class="mosque" viewBox="0 0 230 70" aria-hidden="true"><g fill="#5b4570"><path d="M10 70V40h14v30zM206 70V40h14v30z"/><path d="M17 40l-5-12h10zM213 40l-5-12h10z"/><path d="M50 70V48a65 40 0 0 1 130 0v22z"/><rect x="112" y="14" width="6" height="12"/></g><path d="M122 12a7 7 0 1 1-8-9 5.5 5.5 0 0 0 8 9z" fill="#b8923a"/></svg>
+ </div>
+
+ <!-- ONBOARDING -->
+ <section id="onb">
+  <div class="card">
+   <h2>Welcome, sister</h2>
+   <label for="nick">Nickname (no real name)</label>
+   <input id="nick" maxlength="20" placeholder="e.g. Noor" autocomplete="off">
+   <label for="country">Country</label>
+   <select id="country"></select>
+   <label for="city">City</label>
+   <input id="city" list="cityList" placeholder="Type your city" autocomplete="off"><datalist id="cityList"></datalist>
+   <button class="alt full" id="notifBtn">Allow notifications</button>
+   <button class="full" id="startBtn">Begin my journey</button>
+   <p class="note">Your data stays private. Only your nickname is shown. No exact location is ever asked.</p>
+   <p class="note" id="onbErr" style="color:#b03a4a"></p>
+  </div>
+ </section>
+
+ <!-- MAIN -->
+ <div id="main" hidden>
+  
+
+  <section id="v-home">
+   <div class="card next"><div>Next Prayer</div><div class="big" id="nextTxt">…</div><div id="dateTxt" class="note" style="color:#eadff5"></div></div>
+   <div class="card" style="text-align:center">🌙 <span id="sisters"></span></div>
+   <div id="cards"></div>
+   <div class="card">
+    <label><input type="checkbox" id="adhanChk" style="width:auto"> Play soft adhan sound at prayer time</label>
+    <button class="alt full small" id="testSound">Test sound</button>
+   </div>
+  </section>
+
+  <section id="v-journal" hidden>
+   <h2>My private journal</h2>
+   <div id="jlist"></div>
+  </section>
+
+  <section id="v-profile" hidden>
+   <div class="card"><h2 id="pNick"></h2><p id="pCity" class="note"></p>
+    <div class="toggle"><button id="modeFajr" class="alt">Fajr streak</button><button id="modeFull" class="alt">Full day streak</button></div>
+    <div class="stats"><div><b id="pStreak">0</b>Current streak</div><div><b id="pTotal">0</b>Total prayers</div></div>
+   </div>
+   <h2>Noor badges</h2><div class="badges" id="badges"></div>
+  </section>
+
+  <section id="v-settings" hidden>
+   <div class="card"><h2>Settings</h2>
+    <button class="alt full" id="notifBtn2">Allow notifications</button>
+    <button class="alt full" id="installBtn">Add app to my home screen</button>
+    <button class="alt full" id="editBtn">Change nickname / city</button>
+    <button class="gold full" id="resetBtn">Erase all my data</button>
+    <p class="note">Everything is stored only in this browser. No chat, no feed, no photos.</p>
+   </div>
+  </section>
+
+  <nav class="tabs">
+   <button data-v="home" class="on">🕌 Home</button><button data-v="journal">📖 Journal</button><button data-v="profile">✨ Profile</button><button data-v="settings">⚙ Settings</button>
+  </nav>
+ </div>
+
+ <footer><button class="alt small" id="visitorBtn">Visitor Analytics</button></footer>
+</div>
+
+<!-- DUA / JOURNAL MODAL -->
+<div class="modal" id="duaModal"><div class="card">
+ <h2 id="duaTitle">Prayer complete</h2>
+ <div class="fixed"><b>Read after every salah</b>
+  <div class="dua-ar" style="font-size:1.4rem">أَسْتَغْفِرُ اللَّهَ ×٣</div><p class="note">Astaghfirullah – I seek Allah’s forgiveness (3 times)</p>
+  <div class="dua-ar" style="font-size:1.25rem;line-height:2">اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ</div>
+  <p class="note">Ayat al-Kursi (Quran 2:255): Allah, there is no god but Him, the Ever-Living, the Sustainer of all. Neither drowsiness nor sleep overtakes Him. To Him belongs all that is in the heavens and the earth. He is the Most High, the Most Great.</p>
+  <div class="dua-ar" style="font-size:1.3rem">سُبْحَانَ اللَّهِ ٣٣ · الْحَمْدُ لِلَّهِ ٣٣ · اللَّهُ أَكْبَرُ ٣٤</div><p class="note">SubhanAllah 33 · Alhamdulillah 33 · Allahu Akbar 34</p></div>
+ <b>Today’s dua</b>
+ <div class="dua-ar" id="duaAr"></div>
+ <p id="duaEn" style="text-align:center"></p>
+ <label for="jtxt">How did I feel after this prayer?</label>
+ <textarea id="jtxt" rows="3" placeholder="Only you can see this"></textarea>
+ <div class="row" style="margin-top:12px"><button id="jSave">Save to journal</button><button class="alt" id="jSkip">Close</button></div>
+</div></div>
+
+<!-- ANALYTICS MODAL -->
+<div class="modal" id="visModal"><div class="card">
+ <div id="vLogin"><h2>Owner access</h2><label for="vpass">Enter code</label><input id="vpass" type="password" autocomplete="off"><p class="note" id="vErr" style="color:#b03a4a"></p>
+ <div class="row" style="margin-top:12px"><button id="vGo">Enter</button><button class="alt" id="vCancel">Cancel</button></div></div>
+ <div id="vPanel" hidden><h2>Visitor analytics</h2><div id="vStats"></div><button class="full gold" id="vLink" hidden>Open full visitor dashboard</button><p class="note" id="vNote"></p><button class="alt full" id="vClose">Close</button></div>
+</div></div>
+
+<script>
+/* ===== OWNER SETTINGS – change these ===== */
+const OWNER_HASH = "83a61c75125b5dda05e21a42183a25c8af5d7e5efa70e7ac3aaec753d951d360";  // hash of your secret owner code
+const ADHAN_URL = "adhan.mp3";   // put adhan.mp3 in the same folder (chime plays if missing)
+const GOATCOUNTER = "";          // optional: your free GoatCounter name for real visitor stats
+/* ======================================== */
+
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+let visitor=false;
+const store={
+ get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+ set(k,v){if(visitor)return;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+const PR=["fajr","dhuhr","asr","maghrib","isha"];
+const AR={fajr:"الفجر",dhuhr:"الظهر",asr:"العصر",maghrib:"المغرب",isha:"العشاء"};
+const EN={fajr:"Fajr",dhuhr:"Dhuhr",asr:"Asr",maghrib:"Maghrib",isha:"Isha"};
+const FALL={fajr:"05:00",dhuhr:"12:30",asr:"16:00",maghrib:"18:30",isha:"20:00"};
+const PLACES={"Pakistan":["Abbottabad","Islamabad","Karachi","Lahore","Peshawar","Rawalpindi"],"Saudi Arabia":["Mecca","Medina","Riyadh","Jeddah"],"United Arab Emirates":["Dubai","Abu Dhabi","Sharjah"],"United Kingdom":["London","Birmingham","Manchester"],"United States":["New York","Chicago","Houston","Los Angeles"],"Canada":["Toronto","Vancouver"],"Turkey":["Istanbul","Ankara"],"Egypt":["Cairo","Alexandria"],"India":["Delhi","Mumbai","Hyderabad"],"Bangladesh":["Dhaka","Chittagong"],"Indonesia":["Jakarta"],"Malaysia":["Kuala Lumpur"]};
+const ALL="Afghanistan,Albania,Algeria,Andorra,Angola,Antigua and Barbuda,Argentina,Armenia,Australia,Austria,Azerbaijan,Bahamas,Bahrain,Bangladesh,Barbados,Belarus,Belgium,Belize,Benin,Bhutan,Bolivia,Bosnia and Herzegovina,Botswana,Brazil,Brunei,Bulgaria,Burkina Faso,Burundi,Cabo Verde,Cambodia,Cameroon,Canada,Central African Republic,Chad,Chile,China,Colombia,Comoros,Costa Rica,Croatia,Cuba,Cyprus,Czech Republic,Democratic Republic of the Congo,Denmark,Djibouti,Dominica,Dominican Republic,Ecuador,Egypt,El Salvador,Equatorial Guinea,Eritrea,Estonia,Eswatini,Ethiopia,Fiji,Finland,France,Gabon,Gambia,Georgia,Germany,Ghana,Greece,Grenada,Guatemala,Guinea,Guinea-Bissau,Guyana,Haiti,Honduras,Hungary,Iceland,India,Indonesia,Iran,Iraq,Ireland,Italy,Ivory Coast,Jamaica,Japan,Jordan,Kazakhstan,Kenya,Kiribati,Kosovo,Kuwait,Kyrgyzstan,Laos,Latvia,Lebanon,Lesotho,Liberia,Libya,Liechtenstein,Lithuania,Luxembourg,Madagascar,Malawi,Malaysia,Maldives,Mali,Malta,Marshall Islands,Mauritania,Mauritius,Mexico,Micronesia,Moldova,Monaco,Mongolia,Montenegro,Morocco,Mozambique,Myanmar,Namibia,Nauru,Nepal,Netherlands,New Zealand,Nicaragua,Niger,Nigeria,North Korea,North Macedonia,Norway,Oman,Pakistan,Palau,Palestine,Panama,Papua New Guinea,Paraguay,Peru,Philippines,Poland,Portugal,Qatar,Republic of the Congo,Romania,Russia,Rwanda,Saint Kitts and Nevis,Saint Lucia,Saint Vincent and the Grenadines,Samoa,San Marino,Sao Tome and Principe,Saudi Arabia,Senegal,Serbia,Seychelles,Sierra Leone,Singapore,Slovakia,Slovenia,Solomon Islands,Somalia,South Africa,South Korea,South Sudan,Spain,Sri Lanka,Sudan,Suriname,Sweden,Switzerland,Syria,Taiwan,Tajikistan,Tanzania,Thailand,Timor-Leste,Togo,Tonga,Trinidad and Tobago,Tunisia,Turkey,Turkmenistan,Tuvalu,Uganda,Ukraine,United Arab Emirates,United Kingdom,United States,Uruguay,Uzbekistan,Vanuatu,Vatican City,Venezuela,Vietnam,Yemen,Zambia,Zimbabwe".split(",");
+const DUAS=[
+ {ar:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",en:"Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire. (Quran 2:201)"},
+ {ar:"رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي",en:"My Lord, expand my chest for me and ease my task for me. (Quran 20:25–26)"},
+ {ar:"رَبِّ زِدْنِي عِلْمًا",en:"My Lord, increase me in knowledge. (Quran 20:114)"},
+ {ar:"حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ",en:"Allah is sufficient for me; there is no god but Him; in Him I trust. (Quran 9:129)"},
+ {ar:"رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ",en:"Our Lord, grant us joy in our spouses and children. (Quran 25:74)"},
+ {ar:"اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ",en:"O Allah, help me remember You, thank You, and worship You well. (Abu Dawud)"}
+];
+const BADGES=[[7,"Bronze Noor","#cd7f32","🥉"],[21,"Silver Noor","#9aa5b1","🥈"],[40,"Golden Noor","#e0b030","🏅"],[90,"Diamond Noor","#5cc8f0","💎"]];
+
+let user=store.get("user",null), log=store.get("log",{}), journal=store.get("journal",{}),
+    settings=store.get("settings",{adhan:true,mode:"fajr"}), best=store.get("best",{fajr:0,full:0}),
+    times={...FALL}, notified={}, pending=null;
+
+const dkey=d=>d.toLocaleDateString("en-CA");
+const today=()=>dkey(new Date());
+const pad=n=>String(n).padStart(2,"0");
+
+/* ---------- onboarding ---------- */
+function fillCountries(sel){
+ $("#country").innerHTML=ALL.map(c=>`<option>${c}</option>`).join("");
+ $("#country").value=sel||"Pakistan"; fillCities();
+}
+function fillCities(c){
+ $("#cityList").innerHTML=(PLACES[$("#country").value]||[]).map(x=>`<option value="${x}">`).join("");
+ if(c!==undefined)$("#city").value=c;
+}
+$("#country").onchange=()=>fillCities("");
+async function askNotif(){
+ if(!("Notification" in window)){alert("Notifications are not supported in this browser.");return}
+ const r=await Notification.requestPermission();
+ alert(r==="granted"?"Notifications are on.":"Notifications are blocked. You can enable them in your browser site settings.");
+}
+$("#notifBtn").onclick=askNotif; $("#notifBtn2").onclick=askNotif;
+$("#startBtn").onclick=()=>{
+ const n=$("#nick").value.trim();
+ if(n.length<2){$("#onbErr").textContent="Please enter a nickname (at least 2 letters).";return}
+ const c=$("#city").value.trim(); if(!c){$("#onbErr").textContent="Please type your city.";return}
+ $("#onbErr").textContent="";
+ user={nick:n,country:$("#country").value,city:c};
+ store.set("user",user); enter();
+};
+
+/* ---------- prayer times ---------- */
+async function loadTimes(){
+ const key=today()+user.country+user.city, c=store.get("times",{});
+ if(c.key===key){times=c.t;return}
+ try{
+  const u=`https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(user.city)}&country=${encodeURIComponent(user.country)}&method=2`;
+  const r=await fetch(u); const j=await r.json(); if(j.code!==200)throw 0; const t=j.data.timings; const o={};
+  PR.forEach(p=>o[p]=t[EN[p]].slice(0,5)); times=o; store.set("times",{key,t:o});
+ }catch(e){times={...FALL}; $("#dateTxt").textContent="Offline or city not found – showing approximate times. Check your city in Settings."}
+}
+
+/* ---------- rendering ---------- */
+function renderCards(){
+ const e=log[today()]||{};
+ $("#cards").innerHTML=PR.map(p=>`<div class="card prayer ${e[p]?"done":""}">
+  <div><div class="nm">${EN[p]} <span class="ar">${AR[p]}</span></div></div><div class="tm">${times[p]}</div>
+  <div class="btns"><button data-pray="${p}" class="${e[p]?"gold":""}">${e[p]?"✓ Prayed":"Mark as prayed"}</button>
+  <button class="alt" data-alarm="${p}">Add to My Phone Alarm</button></div></div>`).join("");
+ $$("[data-pray]").forEach(b=>b.onclick=()=>pray(b.dataset.pray));
+ $$("[data-alarm]").forEach(b=>b.onclick=()=>addAlarm(b.dataset.alarm));
+}
+function pray(p){
+ const k=today(); log[k]=log[k]||{};
+ if(log[k][p]){log[k][p]=false; store.set("log",log); refresh(); return}
+ log[k][p]=true; store.set("log",log);
+ pending={k,p}; const d=DUAS[Math.floor(Math.random()*DUAS.length)];
+ $("#duaTitle").textContent=EN[p]+" completed 🤍"; $("#duaAr").textContent=d.ar; $("#duaEn").textContent=d.en;
+ $("#jtxt").value=(journal[k+p]||{}).t||""; $("#duaModal").classList.add("show");
+ refresh();
+}
+$("#jSave").onclick=()=>{
+ const t=$("#jtxt").value.trim();
+ if(t&&pending){journal[pending.k+pending.p]={k:pending.k,p:pending.p,t}; store.set("journal",journal)}
+ $("#duaModal").classList.remove("show"); renderJournal();
+};
+$("#jSkip").onclick=()=>$("#duaModal").classList.remove("show");
+
+function ok(k,kind){const e=log[k]||{};return kind==="fajr"?!!e.fajr:PR.every(p=>e[p])}
+function streak(kind){
+ let n=0,d=new Date(); if(!ok(dkey(d),kind))d.setDate(d.getDate()-1);
+ while(ok(dkey(d),kind)){n++;d.setDate(d.getDate()-1)} return n;
+}
+function renderProfile(){
+ const f=streak("fajr"),a=streak("full"),old=JSON.stringify(best);
+ best.fajr=Math.max(best.fajr,f); best.full=Math.max(best.full,a);
+ if(JSON.stringify(best)!==old){store.set("best",best)}
+ const cur=settings.mode==="full"?a:f, b=Math.max(best.fajr,best.full);
+ $("#pNick").textContent=user.nick; $("#pCity").textContent=user.city+", "+user.country;
+ $("#pStreak").textContent=cur;
+ $("#pTotal").textContent=Object.values(log).reduce((s,e)=>s+PR.filter(p=>e[p]).length,0);
+ $("#modeFajr").className=settings.mode==="fajr"?"":"alt"; $("#modeFull").className=settings.mode==="full"?"":"alt";
+ $("#badges").innerHTML=BADGES.map(([n,t,c,g])=>`<div class="badge ${b>=n?"on":""}" style="--c:${c}"><div class="gem">${g}</div><b>${t}</b><div class="note">${n} days streak</div></div>`).join("");
+}
+function renderJournal(){
+ const items=Object.values(journal).sort((a,b)=>(b.k+b.p).localeCompare(a.k+a.p));
+ $("#jlist").innerHTML=items.length?items.map(i=>`<div class="card entry"><b>${i.k} · ${EN[i.p]}</b><p></p></div>`).join(""):`<div class="card">No entries yet. After you mark a prayer, write how you felt.</div>`;
+ $$("#jlist .entry p").forEach((el,i)=>el.textContent=items[i].t);
+}
+function sisters(){
+ const d=new Date(),seed=[...today()].reduce((s,c)=>s+c.charCodeAt(0)*7,0)%400;
+ const mine=Object.values(log[today()]||{}).filter(Boolean).length;
+ const n=900+seed+Math.floor((d.getHours()*60+d.getMinutes())/3)+mine;
+ $("#sisters").textContent=`Today, ${n.toLocaleString()} sisters prayed with you`;
+}
+function refresh(){renderCards();renderProfile();sisters()}
+
+/* ---------- countdown + notifications ---------- */
+function tick(){
+ if(!user)return; const now=new Date(); let best=null;
+ PR.forEach(p=>{const[h,m]=times[p].split(":");const t=new Date(now);t.setHours(+h,+m,0,0);if(t<=now)t.setDate(t.getDate()+1);if(!best||t<best.t)best={p,t}});
+ const diff=Math.floor((best.t-now)/1000),h=Math.floor(diff/3600),m=Math.floor(diff%3600/60);
+ $("#nextTxt").textContent=`${EN[best.p]} in ${h}h ${pad(m)}m`;
+ $("#dateTxt").textContent=$("#dateTxt").textContent.startsWith("Offline")?$("#dateTxt").textContent:now.toDateString()+" · "+user.city;
+ const hm=pad(now.getHours())+":"+pad(now.getMinutes());
+ PR.forEach(p=>{
+  const id=today()+p;
+  if(times[p]===hm&&!notified[id]&&!visitor){
+   notified[id]=1; if(settings.adhan)playSound();
+   notify(p);
+  }
+ });
+}
+function notify(p){
+ if(!("Notification" in window)||Notification.permission!=="granted")return;
+ const t="Salat Al Marah 🌙",o={body:`It is time for ${EN[p]}.`,icon:"icon-192.png"};
+ const fb=()=>{try{new Notification(t,o)}catch(e){}};
+ try{navigator.serviceWorker.getRegistration().then(r=>r?r.showNotification(t,o):fb()).catch(fb)}catch(e){fb()}
+}
+function playSound(){
+ if(ADHAN_URL){const a=new Audio(ADHAN_URL);a.onerror=chime;a.play().catch(chime);return}
+ chime();
+}
+function chime(){
+ try{
+  const c=new(window.AudioContext||window.webkitAudioContext)();
+  [523,659,784,659,523,392].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.connect(g);g.connect(c.destination);
+   const t=c.currentTime+i*.7;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.15);g.gain.linearRampToValueAtTime(0,t+.68);o.start(t);o.stop(t+.7)});
+ }catch(e){}
+}
+$("#testSound").onclick=playSound;
+$("#adhanChk").onchange=e=>{settings.adhan=e.target.checked;store.set("settings",settings)};
+
+/* ---------- add to phone alarm (calendar file) ---------- */
+function addAlarm(p){
+ const[h,m]=times[p].split(":"),ds=today().replace(/-/g,"");
+ const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//SalatAlMarah//EN","BEGIN:VEVENT",`UID:${p}${ds}@salatalmarah`,`DTSTAMP:${ds}T000000`,`DTSTART:${ds}T${h}${m}00`,"DURATION:PT10M","RRULE:FREQ=DAILY",`SUMMARY:${EN[p]} prayer`,"BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY",`DESCRIPTION:${EN[p]} prayer time`,"END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"})); a.download=`${p}-alarm.ics`; document.body.appendChild(a); a.click(); a.remove();
+}
+
+/* ---------- tabs, settings ---------- */
+$$(".tabs button").forEach(b=>b.onclick=()=>{
+ $$(".tabs button").forEach(x=>x.classList.toggle("on",x===b));
+ ["home","journal","profile","settings"].forEach(v=>$("#v-"+v).hidden=v!==b.dataset.v);
+ if(b.dataset.v==="journal")renderJournal(); if(b.dataset.v==="profile")renderProfile();
+});
+$("#modeFajr").onclick=()=>{settings.mode="fajr";store.set("settings",settings);renderProfile()};
+$("#modeFull").onclick=()=>{settings.mode="full";store.set("settings",settings);renderProfile()};
+$("#editBtn").onclick=()=>{$("#main").hidden=true;$("#onb").hidden=false;$("#nick").value=user.nick;fillCountries(user.country);fillCities(user.city)};
+$("#resetBtn").onclick=()=>{if(confirm("Erase all your data from this browser?")){localStorage.clear();location.reload()}};
+
+/* ---------- owner analytics ---------- */
+async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+$("#visitorBtn").onclick=()=>{$("#vpass").value="";$("#vErr").textContent="";$("#vLogin").hidden=false;$("#vPanel").hidden=true;$("#visModal").classList.add("show");$("#vpass").focus()};
+$("#vCancel").onclick=$("#vClose").onclick=()=>$("#visModal").classList.remove("show");
+$("#vGo").onclick=async()=>{
+ try{if(await sha($("#vpass").value)!==OWNER_HASH){$("#vErr").textContent="Wrong code.";return}}
+ catch(e){$("#vErr").textContent="Open the app from https or localhost to use this.";return}
+ const days=Object.keys(log).length,total=Object.values(log).reduce((s,e)=>s+PR.filter(p=>e[p]).length,0);
+ $("#vStats").innerHTML=`<div class="stats"><div><b>${total}</b>Prayers on this device</div><div><b>${days}</b>Days active here</div><div><b>${Object.keys(journal).length}</b>Journal entries here</div><div><b>${Math.max(best.fajr,best.full)}</b>Best streak here</div></div>`;
+ if(GOATCOUNTER){$("#vLink").hidden=false;$("#vLink").onclick=()=>window.open(`https://${GOATCOUNTER}.goatcounter.com`,"_blank");$("#vNote").textContent="Total visitors, countries and devices are in your dashboard."}
+ else $("#vNote").textContent="These numbers are for this device only. To see all visitors, set GOATCOUNTER in the code.";
+ $("#vLogin").hidden=true;$("#vPanel").hidden=false;
+};
+$("#vpass").onkeydown=e=>{if(e.key==="Enter")$("#vGo").click()};
+/* ---------- install button ---------- */
+let dip=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();dip=e});
+$("#installBtn").onclick=()=>{
+ if(dip){dip.prompt();dip=null;return}
+ alert("iPhone: tap Share, then Add to Home Screen.\nAndroid: tap the browser menu (3 dots), then Install app or Add to Home screen.\nLaptop: click the install icon at the right of the address bar.");
+};
+
+/* ---------- start ---------- */
+async function enter(){
+ $("#onb").hidden=true; $("#main").hidden=false; $("#adhanChk").checked=!!settings.adhan;
+ await loadTimes(); refresh(); tick(); renderJournal();
+}
+fillCountries();
+if(user)enter();
+setInterval(tick,1000); setInterval(sisters,60000);
+
+/* ---------- PWA + analytics ---------- */
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+if(GOATCOUNTER){const g=document.createElement("script");g.async=true;g.dataset.goatcounter=`https://${GOATCOUNTER}.goatcounter.com/count`;g.src="https://gc.zgo.at/count.js";document.head.appendChild(g)}
+</script>
+</body>
+</html>
